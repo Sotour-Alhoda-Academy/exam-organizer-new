@@ -812,7 +812,8 @@ function renderGeneratedGroups(groups,totalStudents=groups.reduce((n,g)=>n+(g.st
   $("listReview").innerHTML=generatedExamGroups.length?'<div class="review"><b>مراجعة التوزيع</b><div class="stats"><div class="stat"><b>'+totalStudents+'</b> طالبة</div><div class="stat"><b>'+generatedExamGroups.length+'</b> قائمة</div><div class="stat"><b>'+qalun+'</b> قالون</div></div>'+generatedExamGroups.map(g=>'<div class="capacity-row"><span>'+safe(g.teacherName)+'</span><span>'+g.students.length+' / '+g.capacity+'</span></div>').join("")+'</div>':'';
   $("generatedLists").innerHTML=generatedExamGroups.map(g=>{
     const t=teachers.find(x=>x.id===g.teacherId),name=(t&&(t.full_name||t.name))||g.teacherName,blank="\n\n";
-    const isSheikha=String(name).replace(/\s+/g," ").trim()==="منال ناجي",titlePrefix=isSheikha?"الشيخة":"المعلمة";
+    const normalizedTeacherName=examNorm(name).replace(/[\p{Cf}\u0640]/gu,"").trim();
+    const isSheikha=normalizedTeacherName===examNorm("منال ناجي"),titlePrefix=isSheikha?"الشيخة":"المعلمة";
     const contactValue=(value)=>value&&String(value).trim()?String(value).trim():"لا يوجد";
     let output="*🌷( قائمه اختبار)🌷*"+blank;
     output+="*"+titlePrefix+": "+name+"*"+blank;
